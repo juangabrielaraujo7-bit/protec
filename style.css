@@ -190,3 +190,23 @@ body{font-size:16px;background:#fff} .header,footer{background:#000}
 .service-product{display:block;width:100%;max-width:220px;height:100%;aspect-ratio:1;background-image:url('assets/services.png');background-size:300% 200%;background-repeat:no-repeat}
 .product-troca-de-tela{background-position:0 0}.product-troca-de-bateria{background-position:50% 0}.product-conector-de-carga{background-position:100% 0}.product-troca-de-tampa-traseira{background-position:0 100%}.product-reparo-em-placa{background-position:50% 100%}.product-outros-defeitos{background-position:100% 100%}
 .service-grid .service-image{justify-content:center}.service-grid .service-copy h3{color:#092a42}.service-grid .service-copy p{color:#254b63}
+
+/* Compact service cards; all six services remain visible. */
+.service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;overflow:visible;padding:4px 3px 16px}
+.service-grid .service{min-height:345px;border-radius:30px;border-color:#dceef8;background:linear-gradient(125deg,#d5eaf6 0%,#eef8fd 36%,#fff 58%,#d2eafa 100%);box-shadow:inset 3px 3px 4px #ffffffd9,inset -4px -4px 6px #6095b538,0 7px 0 -3px #7aabc34d,0 13px 18px -12px #16445c55}
+.service-grid .service:nth-child(3n+2){background:linear-gradient(125deg,#e4f2fb 0%,#fff 48%,#f3faff 72%,#d6ecf9 100%)}
+.service-grid .service-image{flex:0 0 162px;height:162px;padding:12px 20px 0;filter:drop-shadow(0 8px 6px #153e571e)}
+.service-product{width:150px;max-width:100%;height:150px;flex-shrink:0}
+.service-grid .service-image img{width:100%;max-width:245px;height:150px;object-fit:contain}
+.service-grid .service-copy{padding:14px 24px 24px}
+.service-grid .service-copy h3{font-size:20px;letter-spacing:-.6px;line-height:1.3}
+.service-grid .service-copy p{font-size:14px;line-height:1.65;margin:10px 0 18px}
+.service-grid .service-copy>span{font-size:12px}
+.hero .eyebrow,.hero .hero-art .art-label{color:#fff}
+.hero .hero-art .hero-iphone{width:auto;max-width:100%;height:100%;aspect-ratio:2/3;object-fit:fill;justify-self:center;animation:iphone-float 5.5s ease-in-out infinite;will-change:transform;clip-path:url(#hero-cutout);filter:drop-shadow(12px 26px 18px #00172a50)}
+.hero-art:after{content:'';position:absolute;bottom:45px;left:26%;width:50%;height:17px;border-radius:50%;background:#001e3b28;filter:blur(12px);animation:iphone-shadow 5.5s ease-in-out infinite;pointer-events:none}
+@keyframes iphone-float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-15px) rotate(1deg)}}
+@keyframes iphone-shadow{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(.82);opacity:.35}}
+@media(max-width:900px){.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.service-grid{grid-template-columns:1fr;gap:22px}.service-grid .service{min-height:325px;border-radius:28px}.service-grid .service-image{flex-basis:150px;height:150px;padding-top:10px}.service-product,.service-grid .service-image img{height:140px}.service-product{width:140px}.service-grid .service-copy{padding:14px 22px 22px}.service-grid .service-copy h3{font-size:20px}.service-grid .service-copy p{font-size:14px}.service-grid .service-copy>span{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.hero .hero-art .hero-iphone,.hero-art:after{animation:none;will-change:auto}}

@@ -10,7 +10,7 @@ const services = [
 ];
 document.querySelector('#service-grid').innerHTML = services.map(([image, title, description]) => `
   <a class="service" href="${wa(`Olá! Vim pelo site da ProTech e gostaria de consultar ${title.toLowerCase()} para o meu celular.`)}" target="_blank" rel="noopener">
-    <div class="service-image"><span class="service-product product-${image}" role="img" aria-label="${title} de celular"></span></div>
+    <div class="service-image">${image === 'conector-de-carga' ? `<img src="assets/conector-de-carga.png" alt="Celular azul com cabo e conector de carga" loading="lazy">` : `<span class="service-product product-${image}" role="img" aria-label="${title} de celular"></span>`}</div>
     <div class="service-copy"><h3>${title}</h3><p>${description}</p><span>Consultar no WhatsApp</span></div>
   </a>`).join('');
 document.querySelector('#brand-grid').innerHTML = [
