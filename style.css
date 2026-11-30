@@ -223,4 +223,4 @@ body{font-size:16px;background:#fff} .header,footer{background:#000}
 .service-controls button:disabled{opacity:.35;cursor:default}
 .service-controls button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 @media(max-width:900px){.service-grid .service{flex-basis:calc((100% - 24px)/2)}}
-@media(max-width:600px){.service-grid{gap:18px}.service-grid .service{flex-basis:88%}.service-controls{margin-top:12px}}
+@media(max-width:600px){.service-grid{gap:18px}.service-grid .service{flex-basis:88%}.service-controls{margin-top:12px;justify-content:center}}
