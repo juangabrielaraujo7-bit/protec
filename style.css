@@ -210,3 +210,17 @@ body{font-size:16px;background:#fff} .header,footer{background:#000}
 @media(max-width:900px){.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.service-grid{grid-template-columns:1fr;gap:22px}.service-grid .service{min-height:325px;border-radius:28px}.service-grid .service-image{flex-basis:150px;height:150px;padding-top:10px}.service-product,.service-grid .service-image img{height:140px}.service-product{width:140px}.service-grid .service-copy{padding:14px 22px 22px}.service-grid .service-copy h3{font-size:20px}.service-grid .service-copy p{font-size:14px}.service-grid .service-copy>span{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.hero .hero-art .hero-iphone,.hero-art:after{animation:none;will-change:auto}}
+
+/* Swipe, scroll or use the arrows to browse the service row. */
+.service-grid{display:flex;overflow-x:auto;overflow-y:hidden;gap:24px;scroll-snap-type:x mandatory;scroll-padding-inline:3px;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#ffffff90 #ffffff20}
+.service-grid .service{flex:0 0 calc((100% - 48px)/3);scroll-snap-align:start}
+.service-grid::-webkit-scrollbar{display:block;height:6px}
+.service-grid::-webkit-scrollbar-track{background:#ffffff20;border-radius:6px}
+.service-grid::-webkit-scrollbar-thumb{background:#ffffff90;border-radius:6px}
+.service-controls{display:flex;justify-content:flex-end;gap:10px;margin-top:15px}
+.service-controls button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #ffffffa0;border-radius:50%;background:#fff;color:#075eae;cursor:pointer;transition:transform .2s,opacity .2s}
+.service-controls button:hover:not(:disabled){transform:translateY(-2px);background:#eaf7ff}
+.service-controls button:disabled{opacity:.35;cursor:default}
+.service-controls button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media(max-width:900px){.service-grid .service{flex-basis:calc((100% - 24px)/2)}}
+@media(max-width:600px){.service-grid{gap:18px}.service-grid .service{flex-basis:88%}.service-controls{margin-top:12px}}
